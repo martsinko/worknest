@@ -5,6 +5,7 @@ SET TIME ZONE 'Europe/Kyiv';
 -- Лабораторна робота 1. Схема бази даних PostgreSQL
 -- ============================================================
 
+DROP TABLE IF EXISTS "session" CASCADE;
 DROP TABLE IF EXISTS reviews CASCADE;
 DROP TABLE IF EXISTS payments CASCADE;
 DROP TABLE IF EXISTS bookings CASCADE;

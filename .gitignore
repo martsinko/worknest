@@ -2,3 +2,7 @@ node_modules/
 .env
 *.log
 .DS_Store
+Відео/raw/
+Відео/*.mp4
+Відео/*.aiff
+Відео/*.m4a
