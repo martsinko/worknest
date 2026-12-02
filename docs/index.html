@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkNest — відеодемонстрація</title>
+  <style>
+    :root { --brand:#0f6b4f; --ink:#17211b; --muted:#5b6b61; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, "Segoe UI", Arial, sans-serif; color:var(--ink);
+      background: radial-gradient(circle at 8% 0%, #eef6ef, transparent 40%), #fbf9f4; }
+    .wrap { width:min(980px, calc(100% - 40px)); margin:0 auto; padding:46px 0 60px; }
+    .brand { font-weight:800; font-size:24px; color:var(--brand); letter-spacing:-.03em; margin-bottom:22px; }
+    h1 { font-size:34px; letter-spacing:-.03em; margin:0 0 10px; }
+    p.lead { color:var(--muted); font-size:17px; line-height:1.6; margin:0 0 26px; max-width:760px; }
+    .player { background:#10291f; border-radius:20px; padding:12px; box-shadow:0 22px 50px -28px rgba(15,42,31,.5); }
+    video { width:100%; display:block; border-radius:12px; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+    a.btn { display:inline-flex; padding:11px 18px; border-radius:11px; background:var(--brand);
+      color:#fff; text-decoration:none; font-weight:650; font-size:14px; }
+    a.btn.secondary { background:#fff; color:var(--ink); border:1px solid #e2dccf; }
+    .meta { margin-top:22px; color:var(--muted); font-size:14px; line-height:1.6; }
+    code { background:#f1ede3; padding:1px 6px; border-radius:5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">WorkNest</div>
+    <h1>Відеодемонстрація платформи</h1>
+    <p class="lead">Огляд основних можливостей: каталог і бронювання, три ролі, захищена область
+      керування, серверна валідація та REST API. Тривалість — 2 хв 53 с.</p>
+
+    <div class="player">
+      <video controls preload="metadata" src="worknest.mp4">
+        Ваш браузер не підтримує відтворення відео. Завантажте файл
+        <a href="worknest.mp4">worknest.mp4</a>.
+      </video>
+    </div>
+
+    <div class="links">
+      <a class="btn" href="https://github.com/martsinko/worknest">GitHub-репозиторій</a>
+      <a class="btn secondary" href="https://viscous-gosling-dumpster.ngrok-free.dev">Демо-застосунок</a>
+      <a class="btn secondary" href="worknest.mp4" download>Завантажити MP4</a>
+    </div>
+
+    <div class="meta">
+      Тестові акаунти: <code>admin@worknest.ua / admin123</code>,
+      <code>manager@worknest.ua / manager123</code>,
+      <code>visitor@worknest.ua / visitor123</code>.
+    </div>
+  </div>
+</body>
+</html>
