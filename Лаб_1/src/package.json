@@ -1,0 +1,21 @@
+{
+  "name": "worknest-lab1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WorkNest — платформа бронювання робочих місць у коворкінгу (лабораторна робота 1: модель даних)",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

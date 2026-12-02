@@ -1,0 +1,51 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">Новий обліковий запис</span>
+    <h1>Реєстрація</h1>
+    <p class="lead">Створіть акаунт відвідувача, щоб бронювати робочі місця.</p>
+
+    {% if errors and (errors | length) > 0 %}
+      <div class="alert alert-error">Перевірте правильність заповнення полів.</div>
+    {% endif %}
+
+    <form method="post" action="/register" novalidate>
+      <div class="field">
+        <label for="FullName">ПІБ</label>
+        <input type="text" id="FullName" name="FullName" value="{{ values.FullName or '' }}" placeholder="Марцінко Назарій Іванович" class="{{ 'is-invalid' if errors.FullName else '' }}" autocomplete="name">
+        {% if errors.FullName %}<div class="field-error">{{ errors.FullName }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="Email">Email</label>
+        <input type="email" id="Email" name="Email" value="{{ values.Email or '' }}" placeholder="you@example.com" class="{{ 'is-invalid' if errors.Email else '' }}" autocomplete="email">
+        {% if errors.Email %}<div class="field-error">{{ errors.Email }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="Phone">Телефон <span class="hint">— необов’язково</span></label>
+        <input type="text" id="Phone" name="Phone" value="{{ values.Phone or '' }}" placeholder="+380671112233" class="{{ 'is-invalid' if errors.Phone else '' }}" autocomplete="tel">
+        {% if errors.Phone %}<div class="field-error">{{ errors.Phone }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="Password">Пароль</label>
+        <input type="password" id="Password" name="Password" placeholder="Мінімум 8 символів" class="{{ 'is-invalid' if errors.Password else '' }}" autocomplete="new-password">
+        {% if errors.Password %}<div class="field-error">{{ errors.Password }}</div>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="PasswordConfirm">Повторіть пароль</label>
+        <input type="password" id="PasswordConfirm" name="PasswordConfirm" placeholder="Ще раз" class="{{ 'is-invalid' if errors.PasswordConfirm else '' }}" autocomplete="new-password">
+        {% if errors.PasswordConfirm %}<div class="field-error">{{ errors.PasswordConfirm }}</div>{% endif %}
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Створити акаунт</button>
+    </form>
+
+    <p class="auth-alt">Уже маєте акаунт? <a href="/login">Увійти</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/">Головна</a><span>/</span><a href="/locations">Локації</a><span>/</span>{{ location.Name }}
+    </div>
+    <span class="eyebrow">{{ location.City }}</span>
+    <h1>{{ location.Name }}</h1>
+    <p class="lead">{{ location.Description }}</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <h2 style="font-size:24px;">Доступні простори</h2>
+          <span class="small muted">{{ workspaces | length }} варіантів</span>
+        </div>
+        <div class="card-grid two">
+          {% for workspace in workspaces %}
+            {% include "partials/workspace-card.njk" %}
+          {% else %}
+            <div class="empty" style="grid-column: 1 / -1;">У цій локації тимчасово немає вільних просторів.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <h2 style="font-size:21px;">Про локацію</h2>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>Місто</dt><dd>{{ location.City }}</dd></div>
+          <div><dt>Адреса</dt><dd>{{ location.Address }}</dd></div>
+          <div><dt>Телефон</dt><dd>{{ location.Phone or '—' }}</dd></div>
+          <div><dt>Години роботи</dt><dd>Пн–Пт, 08:00–21:00</dd></div>
+        </dl>
+        <div class="divider"></div>
+        <p class="small muted">У вартість входять Wi-Fi, кава та доступ до зон відпочинку. Бронювання підтверджується менеджером локації.</p>
+        <a class="btn btn-primary btn-block" href="/workspaces?location={{ location.LocationID }}">Забронювати тут</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

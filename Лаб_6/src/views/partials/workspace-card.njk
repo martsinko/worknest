@@ -1,0 +1,26 @@
+<article class="card">
+  <div class="card-top">
+    <div>
+      <div class="eyebrow" style="margin-bottom:6px;">{{ workspace.Type.TypeName if workspace.Type else 'Робочий простір' }}</div>
+      <h3><a href="/workspaces/{{ workspace.WorkspaceID }}">{{ workspace.Name }}</a></h3>
+    </div>
+    <div class="price">{{ workspace.PricePerHour | money }}<small>/год</small></div>
+  </div>
+
+  <div class="meta">
+    <span>{{ workspace.Location.City if workspace.Location else '' }}{% if workspace.Location %} · {{ workspace.Location.Name }}{% endif %}</span>
+    <span>до {{ workspace.Capacity }} осіб</span>
+  </div>
+
+  <p class="desc">{{ workspace.Description | truncate(105) }}</p>
+
+  <div class="chips">
+    {% for amenity in workspace.Amenities or [] %}
+      {% if loop.index <= 3 %}<span class="chip">{{ amenity.AmenityName }}</span>{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="card-actions">
+    <a class="btn btn-secondary btn-sm" href="/workspaces/{{ workspace.WorkspaceID }}">Детальніше</a>
+  </div>
+</article>

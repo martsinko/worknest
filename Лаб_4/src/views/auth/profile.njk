@@ -1,0 +1,66 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Мій профіль</div>
+    <span class="eyebrow">Особистий кабінет</span>
+    <h1>{{ currentUser.FullName }}</h1>
+    <p class="lead">Ваш обліковий запис і бронювання.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 28px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div class="panel">
+        <div class="row between mb-2">
+          <h2 style="font-size:22px; margin:0;">Мої бронювання</h2>
+          <span class="badge badge-role">{{ currentUser.Role | statusLabel }}</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>№</th><th>Простір</th><th>Початок</th><th>Завершення</th><th>Сума</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+              {% for booking in bookings %}
+                <tr>
+                  <td class="num">#{{ booking.BookingID }}</td>
+                  <td>
+                    {{ booking.Workspace.Name if booking.Workspace else '—' }}
+                    <div class="small muted">{{ booking.Workspace.Location.Name if booking.Workspace and booking.Workspace.Location else '' }}</div>
+                  </td>
+                  <td class="num">{{ booking.StartTime | datetime }}</td>
+                  <td class="num">{{ booking.EndTime | datetime }}</td>
+                  <td class="num">{{ booking.TotalPrice | money }}</td>
+                  <td><span class="badge badge-{{ booking.Status }}">{{ booking.Status | statusLabel }}</span></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="6" class="empty">У вас ще немає бронювань.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <h2 style="font-size:21px;">Дані акаунта</h2>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>ПІБ</dt><dd>{{ currentUser.FullName }}</dd></div>
+          <div><dt>Email</dt><dd>{{ currentUser.Email }}</dd></div>
+          <div><dt>Телефон</dt><dd>{{ currentUser.Phone or '—' }}</dd></div>
+          <div><dt>Роль</dt><dd>{{ currentUser.Role | statusLabel }}</dd></div>
+          {% if currentUser.ManagerLocation %}
+            <div><dt>Локація</dt><dd>{{ currentUser.ManagerLocation.Name }}</dd></div>
+          {% endif %}
+        </dl>
+        <div class="divider"></div>
+        <a class="btn btn-primary btn-block" href="/workspaces">Забронювати простір</a>
+        <a class="btn btn-secondary btn-block mt-1" href="/bookings">Усі мої бронювання</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

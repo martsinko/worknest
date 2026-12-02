@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or 'WorkNest' }}</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">W</span>
+        Work<span>Nest</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="/" class="{{ 'active' if activeNav == 'home' else '' }}">Головна</a>
+        <a href="/locations" class="{{ 'active' if activeNav == 'locations' else '' }}">Локації</a>
+        <a href="/workspaces" class="{{ 'active' if activeNav == 'workspaces' else '' }}">Робочі місця</a>
+        {% if currentUser %}
+          <a href="/bookings" class="{{ 'active' if activeNav == 'bookings' else '' }}">Бронювання</a>
+        {% endif %}
+        {% if isAdmin or isManager %}
+          <a href="/admin" class="{{ 'active' if activeNav == 'admin' else '' }}">Керування</a>
+        {% endif %}
+      </nav>
+
+      <div class="header-actions">
+        {% if currentUser %}
+          <a class="user-chip" href="/profile" title="Мій профіль">
+            <span class="avatar">{{ currentUser.FullName | initial }}</span>
+            <span>{{ currentUser.FullName | firstName }}</span>
+            <span class="badge badge-role">{{ currentUser.Role | statusLabel }}</span>
+          </a>
+          <form method="post" action="/logout">
+            <button class="btn btn-secondary btn-sm" type="submit">Вийти</button>
+          </form>
+        {% else %}
+          <a class="btn btn-secondary btn-sm" href="/login">Увійти</a>
+          <a class="btn btn-primary btn-sm" href="/register">Реєстрація</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="container" style="padding-top:18px;">
+        {% for type, list in messages %}
+          {% for message in list %}
+            <div class="alert alert-{{ 'error' if type == 'error' else ('success' if type == 'success' else 'info') }}">{{ message }}</div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:6px;"><span class="brand-mark" style="width:28px;height:28px;font-size:14px;">W</span> Work<span>Nest</span></div>
+        <div>Платформа бронювання робочих місць у коворкінгу.</div>
+      </div>
+      <div>Київ · Львів · {{ currentYear }}</div>
+    </div>
+  </footer>
+</body>
+</html>

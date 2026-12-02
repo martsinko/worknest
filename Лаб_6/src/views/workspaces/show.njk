@@ -1,0 +1,93 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/">Головна</a><span>/</span><a href="/workspaces">Робочі місця</a><span>/</span>{{ workspace.Name }}
+    </div>
+    <div class="row between" style="align-items:flex-start;">
+      <div>
+        <span class="eyebrow">{{ workspace.Type.TypeName if workspace.Type else 'Простір' }}</span>
+        <h1>{{ workspace.Name }}</h1>
+        <p class="muted mb-0">{{ workspace.Location.Name }} · {{ workspace.Location.City }} · {{ workspace.Location.Address }}</p>
+      </div>
+      <span class="badge badge-{{ workspace.Status }}">{{ workspace.Status | statusLabel }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="panel">
+          <h2>Про простір</h2>
+          <p>{{ workspace.Description or 'Опис буде додано найближчим часом.' }}</p>
+
+          <dl class="detail-list">
+            <div><dt>Тип</dt><dd>{{ workspace.Type.TypeName if workspace.Type else '—' }}</dd></div>
+            <div><dt>Місткість</dt><dd>до {{ workspace.Capacity }} осіб</dd></div>
+            <div><dt>Вартість</dt><dd>{{ workspace.PricePerHour | money }} / година</dd></div>
+            <div><dt>Локація</dt><dd>{{ workspace.Location.Name }}</dd></div>
+          </dl>
+
+          <h3>Зручності</h3>
+          <div class="chips">
+            {% for amenity in workspace.Amenities or [] %}
+              <span class="chip">{{ amenity.AmenityName }}</span>
+            {% else %}
+              <span class="small muted">Зручності не вказані.</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row between">
+            <h2>Відгуки</h2>
+            {% if rating %}
+              <div class="rating-summary">
+                <strong>{{ rating }}</strong>
+                <div>
+                  <div class="stars">{{ rating | stars }}</div>
+                  <div class="small muted">{{ reviews | length }} відгуків</div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% for review in reviews %}
+            <div class="review">
+              <div class="review-head">
+                <b>{{ review.User.FullName if review.User else 'Відвідувач' }}</b>
+                <span class="small muted">{{ review.CreatedAt | date }}</span>
+              </div>
+              <div class="stars small">{{ review.Rating | stars }}</div>
+              <p>{{ review.Comment }}</p>
+            </div>
+          {% else %}
+            <p class="muted small mb-0">Ще немає відгуків про цей простір.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <span class="eyebrow">Бронювання</span>
+        <div class="price-box">
+          <strong>{{ workspace.PricePerHour | money }}</strong>
+          <span>/ година</span>
+        </div>
+        <p class="small muted">Мінімальне замовлення — 1 година. Вартість розраховується автоматично під час бронювання.</p>
+        <div class="divider"></div>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>Статус</dt><dd>{{ workspace.Status | statusLabel }}</dd></div>
+          <div><dt>Місткість</dt><dd>до {{ workspace.Capacity }} осіб</dd></div>
+          <div><dt>Локація</dt><dd>{{ workspace.Location.City }}</dd></div>
+        </dl>
+        <a class="btn btn-primary btn-block mt-2" href="/bookings">Переглянути розклад</a>
+        <p class="small muted mt-2 mb-0">Щоб забронювати простір, увійдіть у систему або зверніться до менеджера локації.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

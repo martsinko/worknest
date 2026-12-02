@@ -1,0 +1,122 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Коворкінг у Києві та Львові</span>
+      <h1>Простір, який <em>працює</em> на вас</h1>
+      <p class="lead">Бронюйте робочі місця, переговорні кімнати та зали для подій погодинно. Без дзвінків, паперів і зайвих погоджень.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/workspaces">Знайти робоче місце</a>
+        <a class="btn btn-secondary" href="/locations">Переглянути локації</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>{{ stats.locations }}</strong>
+          <span>локації у двох містах</span>
+        </div>
+        <div class="stat">
+          <strong>{{ stats.available }}</strong>
+          <span>доступних просторів</span>
+        </div>
+        <div class="stat">
+          <strong>{{ stats.reviews }}</strong>
+          <span>відгуків відвідувачів</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <h3>Найближчі вільні простори</h3>
+        <p>Оновлюється в реальному часі</p>
+        <div class="mini-list">
+          {% for workspace in featured %}
+            <a class="mini-item" href="/workspaces/{{ workspace.WorkspaceID }}" style="color:#fff;">
+              <div>
+                <b>{{ workspace.Name }}</b><br>
+                <span>{{ workspace.Location.City }} · до {{ workspace.Capacity }} осіб</span>
+              </div>
+              <b>{{ workspace.PricePerHour | money }}</b>
+            </a>
+          {% else %}
+            <div class="mini-item">Наразі всі простори зайняті</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Простори</span>
+        <h2>Оберіть формат роботи</h2>
+        <p>Від тихого куточка для фокусу до зали на сорок людей.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/workspaces">Усі простори</a>
+    </div>
+
+    <div class="card-grid">
+      {% for workspace in featured %}
+        {% include "partials/workspace-card.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 10px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Локації</span>
+        <h2>Два міста — один стандарт</h2>
+        <p>Обирайте простір поруч із домом або офісом команди.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/locations">Усі локації</a>
+    </div>
+
+    <div class="card-grid two">
+      {% for location in locations %}
+        <article class="card location-card">
+          <div class="location-cover">{{ location.City }}</div>
+          <div class="location-body">
+            <h3><a href="/locations/{{ location.LocationID }}">{{ location.Name }}</a></h3>
+            <p>{{ location.Address }}</p>
+            <div class="row between">
+              <span class="small muted">{{ location.Phone }}</span>
+              <a class="btn btn-secondary btn-sm" href="/locations/{{ location.LocationID }}">Детальніше</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 10px;">
+  <div class="container">
+    <div class="form-card" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items:start;">
+      <div>
+        <span class="eyebrow">01</span>
+        <h3>Оберіть простір</h3>
+        <p class="muted small mb-0">Фільтруйте за містом, типом і місткістю.</p>
+      </div>
+      <div>
+        <span class="eyebrow">02</span>
+        <h3>Забронюйте час</h3>
+        <p class="muted small mb-0">Вкажіть дату й проміжок — система порахує вартість.</p>
+      </div>
+      <div>
+        <span class="eyebrow">03</span>
+        <h3>Працюйте</h3>
+        <p class="muted small mb-0">Приходьте у свій час. Кава, Wi-Fi і тиша вже включені.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

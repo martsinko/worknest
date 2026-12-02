@@ -1,0 +1,44 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Локації</div>
+    <span class="eyebrow">Коворкінг</span>
+    <h1>Наші локації</h1>
+    <p class="lead">Два простори з різним ритмом: діловий Поділ у Києві та центральний Львів.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container">
+    <div class="card-grid two">
+      {% for location in locations %}
+        <article class="card location-card">
+          <div class="location-cover" style="height:140px;">{{ location.City }}</div>
+          <div class="location-body">
+            <div class="row between" style="align-items:flex-start;">
+              <div>
+                <h3><a href="/locations/{{ location.LocationID }}">{{ location.Name }}</a></h3>
+                <p>{{ location.Address }}</p>
+              </div>
+              <span class="badge badge-available">Працює</span>
+            </div>
+            <p>{{ location.Description }}</p>
+            <div class="chips mb-2">
+              <span class="chip">{{ location.WorkspaceCount }} доступних просторів</span>
+              {% if location.MinPrice > 0 %}<span class="chip">від {{ location.MinPrice | money }}/год</span>{% endif %}
+            </div>
+            <div class="row between">
+              <span class="small muted">{{ location.Phone }}</span>
+              <a class="btn btn-secondary btn-sm" href="/locations/{{ location.LocationID }}">Відкрити локацію</a>
+            </div>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty">Локацій поки немає.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

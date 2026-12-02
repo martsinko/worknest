@@ -1,0 +1,67 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Бронювання</div>
+    <span class="eyebrow">Розклад</span>
+    <h1>Бронювання</h1>
+    <p class="lead">Поточні та завершені бронювання просторів WorkNest.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <div class="row mb-2">
+      <a class="btn btn-sm {{ 'btn-primary' if not status else 'btn-secondary' }}" href="/bookings">Усі</a>
+      {% for value, label in [['pending','Очікують'], ['confirmed','Підтверджені'], ['completed','Завершені'], ['cancelled','Скасовані']] %}
+        <a class="btn btn-sm {{ 'btn-primary' if status == value else 'btn-secondary' }}" href="/bookings?status={{ value }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Відвідувач</th>
+            <th>Простір</th>
+            <th>Початок</th>
+            <th>Завершення</th>
+            <th>Годин</th>
+            <th>Сума</th>
+            <th>Статус</th>
+            <th>Оплата</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+            <tr>
+              <td class="num">{{ booking.BookingID }}</td>
+              <td>{{ booking.User.FullName if booking.User else '—' }}</td>
+              <td>
+                {{ booking.Workspace.Name if booking.Workspace else '—' }}
+                <div class="small muted">{{ booking.Workspace.Location.Name if booking.Workspace and booking.Workspace.Location else '' }}</div>
+              </td>
+              <td class="num">{{ booking.StartTime | datetime }}</td>
+              <td class="num">{{ booking.EndTime | datetime }}</td>
+              <td class="num">{{ ((booking.EndTime - booking.StartTime) / 3600000) | round(1) }}</td>
+              <td class="num">{{ booking.TotalPrice | money }}</td>
+              <td><span class="badge badge-{{ booking.Status }}">{{ booking.Status | statusLabel }}</span></td>
+              <td>
+                {% if booking.Payment %}
+                  <span class="badge badge-{{ booking.Payment.Status }}">{{ booking.Payment.Status | statusLabel }}</span>
+                {% else %}
+                  <span class="small muted">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="9" class="empty">Бронювань із таким статусом немає.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

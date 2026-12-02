@@ -1,0 +1,81 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/admin">Адміністрування</a><span>/</span> {{ resource.title }}</div>
+    <div class="row between" style="align-items:flex-end;">
+      <div>
+        <span class="eyebrow">{{ resource.description }}</span>
+        <h1>{{ resource.title }}</h1>
+      </div>
+      <a class="btn btn-primary" href="/admin/{{ resource.key }}/new">+ Додати</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 26px;">
+  <div class="container">
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            {% for column in columns %}
+              <th>{{ column.label }}</th>
+            {% endfor %}
+            <th>Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              {% for column in columns %}
+                <td class="{{ 'num' if column.type in ['id', 'money', 'number', 'date', 'datetime'] else '' }}">
+                  {% if column.type == 'money' %}
+                    {{ item[column.field] | money }}
+                  {% elif column.type == 'date' %}
+                    {{ item[column.field] | date }}
+                  {% elif column.type == 'datetime' %}
+                    {{ item[column.field] | datetime }}
+                  {% elif column.type == 'status' %}
+                    <span class="badge badge-{{ item[column.field] }}">{{ item[column.field] | statusLabel }}</span>
+                  {% elif column.type == 'role' %}
+                    <span class="badge badge-role">{{ item[column.field] | statusLabel }}</span>
+                  {% elif column.type == 'boolean' %}
+                    {% if item[column.field] %}
+                      <span class="badge badge-available">Так</span>
+                    {% else %}
+                      <span class="badge badge-hidden">Ні</span>
+                    {% endif %}
+                  {% elif column.type == 'rating' %}
+                    <span class="stars">{{ item[column.field] | stars }}</span>
+                  {% elif column.ref %}
+                    {% set label = lookups[column.ref][item[column.field]] %}
+                    {% if label %}
+                      {{ column.prefix or '' }}{{ label }}
+                    {% else %}
+                      <span class="muted">—</span>
+                    {% endif %}
+                  {% else %}
+                    {{ item[column.field] if item[column.field] is not none else '—' }}
+                  {% endif %}
+                </td>
+              {% endfor %}
+              <td>
+                <div class="actions">
+                  <a class="btn btn-secondary btn-sm" href="/admin/{{ resource.key }}/{{ item[resource.idField] }}/edit">Редагувати</a>
+                  <form method="post" action="/admin/{{ resource.key }}/{{ item[resource.idField] }}/delete" onsubmit="return confirm('Видалити цей запис? Дію не можна скасувати.');">
+                    <button class="btn btn-danger btn-sm" type="submit">Видалити</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="{{ columns | length + 1 }}" class="empty">Записів поки немає. Додайте перший.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

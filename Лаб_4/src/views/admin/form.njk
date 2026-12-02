@@ -1,0 +1,88 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/admin">Адміністрування</a><span>/</span>
+      <a href="/admin/{{ resource.key }}">{{ resource.title }}</a><span>/</span>
+      {{ 'Новий запис' if mode == 'create' else 'Редагування' }}
+    </div>
+    <span class="eyebrow">{{ resource.description }}</span>
+    <h1>{{ 'Додати' if mode == 'create' else 'Редагувати' }} {{ resource.singular }}</h1>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 26px;">
+  <div class="container" style="max-width: 860px;">
+    {% if errors and (errors | length) > 0 %}
+      <div class="alert alert-error">
+        <b>Форму не збережено.</b> Виправте помилки, позначені нижче.
+      </div>
+    {% endif %}
+
+    <form class="form-card" method="post" action="{{ formAction }}" novalidate>
+      <div class="form-grid">
+        {% for field in fields %}
+          <div class="field {{ 'full' if field.full and field.type != 'checkbox' else '' }}">
+            {% if field.type == 'checkbox' %}
+              <label class="checkbox-row" for="{{ field.name }}">
+                <input type="checkbox" id="{{ field.name }}" name="{{ field.name }}" {{ 'checked' if field.value else '' }}>
+                <span>{{ field.label }}</span>
+              </label>
+              {% if field.help %}<div class="small muted" style="margin-left:24px;">{{ field.help }}</div>{% endif %}
+            {% else %}
+              <label for="{{ field.name }}">
+                {{ field.label }}
+                {% if field.help %}<span class="hint">— {{ field.help }}</span>{% endif %}
+              </label>
+
+              {% if field.type == 'textarea' %}
+                <textarea id="{{ field.name }}" name="{{ field.name }}" class="{{ 'is-invalid' if errors[field.name] else '' }}">{{ field.value or '' }}</textarea>
+              {% elif field.type == 'select' %}
+                <select id="{{ field.name }}" name="{{ field.name }}" class="{{ 'is-invalid' if errors[field.name] else '' }}">
+                  {% for option in field.options %}
+                    <option value="{{ option.value }}" {{ 'selected' if field.selectedValue == option.value else '' }}>{{ option.label }}</option>
+                  {% endfor %}
+                </select>
+              {% elif field.type == 'multiselect' %}
+                <div class="chips" style="gap:10px;">
+                  {% for option in field.options %}
+                    <label class="chip" style="cursor:pointer;">
+                      <input type="checkbox" name="{{ field.name }}" value="{{ option.value }}" {{ 'checked' if option.value in field.selected else '' }}>
+                      {{ option.label }}
+                    </label>
+                  {% else %}
+                    <span class="small muted">Довідник порожній.</span>
+                  {% endfor %}
+                </div>
+              {% elif field.type == 'password' %}
+                <input type="password" id="{{ field.name }}" name="{{ field.name }}" value="" class="{{ 'is-invalid' if errors[field.name] else '' }}" autocomplete="new-password">
+              {% else %}
+                <input
+                  type="{{ field.type }}"
+                  id="{{ field.name }}"
+                  name="{{ field.name }}"
+                  value="{{ field.value if field.value is not none else '' }}"
+                  class="{{ 'is-invalid' if errors[field.name] else '' }}"
+                  {% if field.type == 'number' %}step="any"{% endif %}
+                >
+              {% endif %}
+
+              {% if errors[field.name] %}
+                <div class="field-error">{{ errors[field.name] }}</div>
+              {% endif %}
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ 'Створити' if mode == 'create' else 'Зберегти зміни' }}</button>
+        <a class="btn btn-secondary" href="{{ cancelUrl }}">Скасувати</a>
+        <span class="small muted" style="align-self:center;">Усі поля перевіряються на сервері.</span>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
