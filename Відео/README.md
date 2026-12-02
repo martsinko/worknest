@@ -19,4 +19,4 @@
    у `Звіти/Пояснююча_Марцінко_КН2427Б.docx`.
 
 Поточна версія документації посилається на GitHub Release:
-`https://github.com/martsinko/worknest/releases/download/v1.0/WorkNest-demo.mp4`.
+`https://github.com/martsinko/worknest/releases/download/v1.0/worknest.mp4`.

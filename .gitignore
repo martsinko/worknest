@@ -6,3 +6,4 @@ node_modules/
 Відео/*.mp4
 Відео/*.aiff
 Відео/*.m4a
+.tools/

@@ -15,7 +15,7 @@ OUT = os.path.join(BASE, "Звіти")
 
 GITHUB_URL = "https://github.com/martsinko/worknest"
 APP_URL = "https://viscous-gosling-dumpster.ngrok-free.dev"
-VIDEO_URL = "https://github.com/martsinko/worknest/releases/download/v1.0/WorkNest-demo.mp4"
+VIDEO_URL = "https://github.com/martsinko/worknest/releases/download/v1.0/worknest.mp4"
 
 BLUE = RGBColor(0x05, 0x63, 0xC1)
 RED = RGBColor(0xB4, 0x23, 0x18)
@@ -192,7 +192,6 @@ def build():
     centered(doc, "Платформа бронювання робочих місць у коворкінгу «WorkNest»")
     centered(doc, "Студента групи КН-2427Б")
     centered(doc, "Марцінка Назарія Івановича")
-    doc.add_paragraph()
 
     body(doc, "Вебзастосунок призначений для бронювання робочих місць у коворкінгу: довідники локацій, "
               "типів просторів і зручностей; погодинне бронювання переговорних кімнат, приватних офісів "
