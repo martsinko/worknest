@@ -9,7 +9,7 @@
 - **Демонстраційний вебзастосунок:** https://viscous-gosling-dumpster.ngrok-free.dev
   (посилання працює, поки запущені застосунок і ngrok-тунель; для постійного
   розгортання — див. `DEPLOY_VERCEL.md`)
-- **Відеодемонстрація:** https://github.com/martsinko/worknest/releases/download/v1.0/worknest.mp4
+- **Відеодемонстрація:** https://martsinko.github.io/worknest/
 - **Пояснювальна записка:** `Звіти/Пояснююча_Марцінко_КН2427Б.docx` / `.pdf`
 
 ## Про тему

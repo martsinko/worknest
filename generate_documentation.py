@@ -15,7 +15,7 @@ OUT = os.path.join(BASE, "Звіти")
 
 GITHUB_URL = "https://github.com/martsinko/worknest"
 APP_URL = "https://viscous-gosling-dumpster.ngrok-free.dev"
-VIDEO_URL = "https://github.com/martsinko/worknest/releases/download/v1.0/worknest.mp4"
+VIDEO_URL = "https://martsinko.github.io/worknest/"
 
 BLUE = RGBColor(0x05, 0x63, 0xC1)
 RED = RGBColor(0xB4, 0x23, 0x18)
