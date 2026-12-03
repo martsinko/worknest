@@ -6,7 +6,7 @@
 ## Посилання
 
 - **GitHub-репозиторій:** https://github.com/martsinko/worknest
-- **Демонстраційний вебзастосунок:** https://viscous-gosling-dumpster.ngrok-free.dev
+- **Демонстраційний вебзастосунок:** https://worknest-liart.vercel.app
   (посилання працює, поки запущені застосунок і ngrok-тунель; якщо ngrok показує
   сторінку підтвердження, натисніть «Visit Site»; для постійного розгортання —
   див. `DEPLOY_VERCEL.md`)

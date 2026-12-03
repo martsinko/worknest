@@ -14,7 +14,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "Звіти")
 
 GITHUB_URL = "https://github.com/martsinko/worknest"
-APP_URL = "https://viscous-gosling-dumpster.ngrok-free.dev"
+APP_URL = "https://worknest-liart.vercel.app"
 VIDEO_URL = "https://martsinko.github.io/worknest/"
 
 BLUE = RGBColor(0x05, 0x63, 0xC1)

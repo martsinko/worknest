@@ -83,19 +83,19 @@ Supabase, Railway). Головне — рядок `DATABASE_URL` і викона
 `Пояснююча_Марцінко_КН2427Б.docx` у рядок «Покликання на робочий
 вебзастосунок». Якщо хочете, надішліть URL — я оновлю документ.
 
-## Поточне демо-посилання
+## Поточний деплой
 
-Поки Vercel-деплой не виконано, у пояснювальній записці використовується
-тимчасове посилання ngrok:
+Застосунок уже розгорнуто:
 
-`https://viscous-gosling-dumpster.ngrok-free.dev`
+- **Production URL:** https://worknest-liart.vercel.app
+- **Проєкт Vercel:** `worknest` (`nazarmarcinko07-2762s-projects`)
+- **База даних:** Neon, підключена через Vercel Marketplace
+- **SQL:** `Лаб_6/sql.sql` виконано, тестові дані завантажено
+- **Сесії:** PostgreSQL (`connect-pg-simple`)
 
-Воно працює, поки на цьому комп'ютері запущені застосунок (порт 3050)
-і сам ngrok. Після отримання постійного Vercel-URL замініть його у
-`generate_documentation.py` (константа `APP_URL`) і перегенеруйте документ:
+Після змін у коді:
 
 ```bash
-python3 generate_documentation.py
-cd Звіти
-soffice --headless --convert-to pdf --outdir . Пояснююча_Марцінко_КН2427Б.docx
+cd Лаб_6/src
+npx vercel --prod --yes
 ```

@@ -7,3 +7,5 @@ node_modules/
 Відео/*.aiff
 Відео/*.m4a
 .tools/
+.vercel/
+.env.local
